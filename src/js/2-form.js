@@ -8,7 +8,7 @@ const formData = {
   message: '',
 };
 
-const getDataFormStorage = () => {
+if (localStorage.getItem('feedback-form-state') != null) {
   const storageEmail = JSON.parse(
     localStorage.getItem('feedback-form-state')
   ).email;
@@ -20,10 +20,6 @@ const getDataFormStorage = () => {
 
   formData.email = storageEmail;
   formData.message = storageMessage;
-};
-
-if (localStorage.key('feedback-form-state') != null) {
-  getDataFormStorage();
 }
 
 form.addEventListener('input', e => {
