@@ -3,14 +3,10 @@ const email = document.querySelector('.form-input');
 const message = document.querySelector('.form-text');
 const submitBtn = document.querySelector('.form-btn');
 
-const formState = {
+const formData = {
   email: '',
   message: '',
 };
-
-if (localStorage.key('feedback-form-state') != null) {
-  getDataFormStorage();
-}
 
 const getDataFormStorage = () => {
   const storageEmail = JSON.parse(
@@ -22,36 +18,40 @@ const getDataFormStorage = () => {
   email.value = storageEmail;
   message.value = storageMessage;
 
-  formState.email = storageEmail;
-  formState.message = storageMessage;
+  formData.email = storageEmail;
+  formData.message = storageMessage;
 };
+
+if (localStorage.key('feedback-form-state') != null) {
+  getDataFormStorage();
+}
 
 form.addEventListener('input', e => {
   let et = e.target;
   if (et.name == 'email') {
-    formState.email = et.value.trim();
+    formData.email = et.value.trim();
   }
   if (et.name == 'message') {
-    formState.message = et.value.trim();
+    formData.message = et.value.trim();
   }
-  localStorage.setItem('feedback-form-state', JSON.stringify(formState));
+  localStorage.setItem('feedback-form-state', JSON.stringify(formData));
 });
 
 form.addEventListener('submit', e => {
   e.preventDefault();
   let status = false;
-  const formData = new FormData(e.target);
+  const data = new FormData(e.target);
 
-  if (formData.get('email') == '' || formData.get('message') == '') {
+  if (data.get('email') == '' || data.get('message') == '') {
     alert('Fill please all fields');
   } else {
     status = true;
   }
   if (status == true) {
-    console.log(formState);
+    console.log(formData);
     form.reset();
     localStorage.removeItem('feedback-form-state');
-    formState.email = '';
-    formState.message = '';
+    formData.email = '';
+    formData.message = '';
   }
 });
