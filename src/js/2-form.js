@@ -50,5 +50,7 @@ form.addEventListener('submit', e => {
     console.log(formState);
     form.reset();
     localStorage.clear();
+    formState.email = '';
+    formState.message = '';
   }
 });
