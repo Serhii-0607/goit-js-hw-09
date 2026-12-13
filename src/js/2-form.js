@@ -8,6 +8,10 @@ const formState = {
   message: '',
 };
 
+if (localStorage.key('feedback-form-state') != null) {
+  getDataFormStorage();
+}
+
 const getDataFormStorage = () => {
   const storageEmail = JSON.parse(
     localStorage.getItem('feedback-form-state')
@@ -22,9 +26,6 @@ const getDataFormStorage = () => {
   formState.message = storageMessage;
 };
 
-if (localStorage.key('FORM') != null) {
-  getDataFormStorage();
-}
 form.addEventListener('input', e => {
   let et = e.target;
   if (et.name == 'email') {
@@ -39,9 +40,9 @@ form.addEventListener('input', e => {
 form.addEventListener('submit', e => {
   e.preventDefault();
   let status = false;
-  const data = new FormData(e.target);
+  const formData = new FormData(e.target);
 
-  if (data.get('email') == '' || data.get('message') == '') {
+  if (formData.get('email') == '' || formData.get('message') == '') {
     alert('Fill please all fields');
   } else {
     status = true;
@@ -49,7 +50,7 @@ form.addEventListener('submit', e => {
   if (status == true) {
     console.log(formState);
     form.reset();
-    localStorage.clear();
+    localStorage.removeItem('feedback-form-state');
     formState.email = '';
     formState.message = '';
   }
